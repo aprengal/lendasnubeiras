@@ -368,8 +368,8 @@ paths:
       summary: Actualizar o catálogo de actividades
       description: >
         Devolve a lista de actividades dispoñibles que pode ver o usuario.
-        A sesión é opcional (admite uso anónimo). Require un intervalo mínimo de 60 segundos
-        entre solicitudes identificadas pola uuid do dispositivo.
+        Require un intervalo mínimo de 60 segundos entre solicitudes
+        identificadas pola uuid do dispositivo.
       requestBody:
         required: true
         content:

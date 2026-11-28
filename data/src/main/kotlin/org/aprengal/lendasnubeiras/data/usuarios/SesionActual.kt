@@ -178,7 +178,7 @@ object SesionActual {
 
             if ( datos.exito ) {
 
-                val info = "${ datos.idUsuario }|${ xerarPegadaUsuario( datos.idUsuario, idDispositivo ) }"
+                val info = datos.info
                 gardarSesionLocal( sesionActual, info )
 
                 id = datos.idUsuario
@@ -208,6 +208,7 @@ object SesionActual {
                     pegadaGardada == xerarPegadaUsuario( idGardado, idDispositivo )
                 ) {
                     id = idGardado
+                    rol = Rol.MONITOR
                 } else {
                     borrarSesionsLocais()
                     borrarOpcion( Opcion.SesionUsuario )

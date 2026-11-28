@@ -175,7 +175,7 @@ object AccionsUsuario {
                                 200 -> {
 
                                     actualizarEstado( L10nAutenticacion.SesionValidadaCorrectamente, false )
-                                    val info = "${ usuario.idUsuario }|${ xerarPegadaUsuario( usuario.idUsuario, idDispositivo ) }"
+                                    val info = usuario.info
                                     gardarSesionLocal( sesion.sesion, info )
                                     delay( 1000.milliseconds )
 

@@ -367,7 +367,7 @@ paths:
       tags: [Actividades]
       summary: Actualizar o catálogo de actividades
       description: >
-        Devolve a lista de actividades dispoñibles que pode ver o usuario.
+        Devolve a lista de actividades publicadas.
         Require un intervalo mínimo de 60 segundos entre solicitudes
         identificadas pola uuid do dispositivo.
       requestBody:

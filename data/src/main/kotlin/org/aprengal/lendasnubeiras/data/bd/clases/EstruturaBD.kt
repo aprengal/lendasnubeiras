@@ -28,8 +28,8 @@ internal class EstruturaBD {
         db.execSQL(
             """
             CREATE TABLE $actividades (
-                id              INTEGER NOT NULL PRIMARY KEY, --ids negativas reservadas a actividades locais e as positivas ás que están no servidor
-                clave_titulo    TEXT NOT NULL UNIQUE CHECK ( LENGTH( clave_titulo ) <= 100 AND clave_titulo GLOB '[a-z0-9-]*' ),
+                id              INTEGER NOT NULL PRIMARY KEY CHECK ( id >= 0 ),
+                clave_titulo       TEXT NOT NULL UNIQUE CHECK ( LENGTH( clave_titulo ) BETWEEN 1 AND 100 AND clave_titulo NOT GLOB '*[^a-z0-9-]*' ),
                 clave_categoria    TEXT NOT NULL CHECK ( LENGTH( clave_categoria ) <= 15 ),
                 clave_destinatario TEXT NOT NULL CHECK ( LENGTH( clave_destinatario ) <= 15 ),
                 duracion        TINYINT NOT NULL CHECK ( duracion BETWEEN 1 AND 180 ),
@@ -39,7 +39,6 @@ internal class EstruturaBD {
         )
 
         ///Índices
-        db.execSQL( "CREATE UNIQUE INDEX uq_actividades_clave_titulo ON $actividades( clave_titulo )" )
         db.execSQL( "CREATE INDEX idx_actividades_categoria ON $actividades( clave_categoria )" )
         db.execSQL( "CREATE INDEX idx_actividades_destinatario ON $actividades( clave_destinatario )" )
         db.execSQL( "CREATE INDEX idx_actividades_data_modificado ON $actividades( data_modificado )" )

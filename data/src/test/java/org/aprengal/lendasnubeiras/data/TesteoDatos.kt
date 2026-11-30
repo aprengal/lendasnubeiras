@@ -65,6 +65,7 @@ class TesteoDatos {
 
         val esperado = when ( rol ) {
             Rol.NADA -> "nada"
+            Rol.LECTOR -> "lector"
             Rol.MONITOR -> "monitor"
         }
 

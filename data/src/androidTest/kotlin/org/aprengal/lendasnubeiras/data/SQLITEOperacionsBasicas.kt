@@ -120,8 +120,8 @@ class SQLITEOperacionsBasicas {
     }
 
     @Test
-    fun idNegativaAceptada() {
-        assertNotEquals( -1, bd.insertar( Taboa.ACTIVIDADES, datosCompletos(mapOf("id" to "-200"))) )
+    fun idNegativaNonAceptada() {
+        assertEquals( -1, bd.insertar( Taboa.ACTIVIDADES, datosCompletos(mapOf("id" to "-200"))) )
     }
 
     //Non se pode facer o test de comprobar que non se admiten valores nulos porque xa non se admiten estes valores

@@ -5,13 +5,23 @@ Aplicación móbil para o fomento de actividades interxeracionais.
 
 **Lendas Nubeiras** é unha aplicación móbil que permite descubrir, organizar e participar en actividades dirixidas a diferentes grupos de idade, co obxectivo de fomentar o encontro, a convivencia e a interacción entre persoas de distintas xeracións.
 
-## 🎯 Obxectivos
+## 🎯 Obxectivos xerais
 
-- Desenvolver unha aplicación móbil nativa para Android que permita consultar, xestionar e participar en actividades dirixidas a diferentes grupos de idade.
-- Favorecer o encontro e a interacción entre persoas de distintas xeracións mediante a realización de actividades compartidas.
-- Deseñar unha arquitectura cliente-servidor escalable, empregando unha API REST propia e unha base de datos relacional.
-- Desenvolver unha interface de usuario moderna, accesible e intuitiva, adaptada ás necesidades de persoas maiores e usuarios máis novos.
-- Xestionar o ciclo de vida completo do proxecto mediante ferramentas de control de versións e metodoloxías propias do desenvolvemento de software.
+- Desenvolver unha aplicación móbil nativa para Android que apoie a monitores durante a dinamización de actividades dirixidas a distintos grupos de idade.
+- Facilitar a organización de actividades que favorezan o encontro e a interacción entre persoas de diferentes xeracións.
+- Deseñar unha arquitectura cliente-servidor escalable, cunha API propia e bases de datos relacionais, que minimice os datos persoais almacenados.
+- Xestionar o ciclo de vida do proxecto empregando ferramentas de control de versións e metodoloxías propias do desenvolvemento de software.
+
+## 🎯 Obxectivos específicos
+
+- Deseñar e implementar unha interface intuitiva e accesible en Jetpack Compose, con tema claro e escuro.
+- Ofrecer ao monitor un catálogo de actividades clasificadas por categoría e destinatario, que poida consultar e buscar de forma sinxela.
+- Incorporar actividades dixitais interactivas con varios niveis de dificultade, e a xestión de grupos, xogadores e puntuacións, almacenados só no dispositivo.
+- Desenvolver unha API RESTful segura que xestione os datos das actividades e a autenticación sen contrasinais, as sesións, os roles e os permisos de acceso.
+- Deseñar e implementar unha base de datos relacional no servidor e outra local no dispositivo, sincronizando o catálogo para que a aplicación funcione sen conexión.
+- Ofrecer a aplicación en galego, castelán e inglés.
+- Aplicar un control de versións rigoroso mediante Git e GitHub, organizando o desenvolvemento en commits significativos.
+- Garantir a calidade da aplicación mediante probas unitarias, instrumentais, de contraste, de accesibilidade, de rendemento e manuais.
 
 ## 🛠️ Tecnoloxías
 

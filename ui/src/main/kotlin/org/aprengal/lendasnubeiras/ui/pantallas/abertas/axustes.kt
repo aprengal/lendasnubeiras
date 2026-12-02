@@ -20,6 +20,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -80,14 +81,14 @@ fun PantallaAxustes() {
 
         if ( usuarioActual().existe ) {
 
-            val modificadorUsuario = Modifier.fillMaxWidth().padding( vertical = 10.dp ).semantics( mergeDescendants = true ) {}
+            val modificadorUsuario = Modifier.fillMaxWidth().padding( vertical = 10.dp, horizontal = 16.dp ).semantics( mergeDescendants = true ) {}
 
             Card {
 
                 Column( modificadorUsuario, Arrangement.Center, Alignment.CenterHorizontally ) {
                     Texto( L10nOpcions.UsuarioAutenticado, estilo = MaterialTheme.typography.titleLarge )
                     EspazadorAlto()
-                    Text( usuarioActual().correo )
+                    Text( usuarioActual().correo, maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis )
                 }
 
             }

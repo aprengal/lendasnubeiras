@@ -5,6 +5,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
 import org.aprengal.lendasnubeiras.data.api.ConexionApi.MetodoApi
 import org.aprengal.lendasnubeiras.data.api.ConexionApi.procesarPeticion
 import org.aprengal.lendasnubeiras.data.api.RutasApi
@@ -25,7 +26,6 @@ import org.aprengal.lendasnubeiras.data.localizacion.singulares.L10nSingular
 import org.aprengal.lendasnubeiras.data.usuarios.Permiso.PodeBorrarConta
 import org.aprengal.lendasnubeiras.data.usuarios.SesionActual.cambiarSesion
 import org.aprengal.lendasnubeiras.data.usuarios.SesionActual.usuarioActual
-import org.aprengal.lendasnubeiras.data.usuarios.SesionActual.xerarPegadaUsuario
 import org.aprengal.lendasnubeiras.data.utilidades.Corrutinas.corrutina
 import org.aprengal.lendasnubeiras.data.utilidades.Corrutinas.corrutinaResposta
 import kotlin.time.Duration.Companion.milliseconds
@@ -86,9 +86,11 @@ object AccionsUsuario {
                     200 -> {
 
                         actualizarEstado( L10nAutenticacion.RexistroCorrecto, false )
-
                         delay( 5000.milliseconds )
-                        rexistroCorrecto()
+
+                        withContext( Dispatchers.Main ) {
+                            rexistroCorrecto()
+                        }
 
                     }
 

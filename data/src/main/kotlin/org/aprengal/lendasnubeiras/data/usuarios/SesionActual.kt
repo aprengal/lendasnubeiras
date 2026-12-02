@@ -147,7 +147,7 @@ object SesionActual {
      *
      * Cando o servidor valida correctamente a sesión, gárdase o identificador do
      * usuario xunto coa súa pegada no almacenamento local e establécese o usuario
-     * cos datos devoltos. Se responde cun código 401 ou 403, elimínase a credencial
+     * cos datos devoltos. Se responde cun código 401, 403 ou 404, elimínase a credencial
      * almacenada e restablécese o usuario sen sesión autenticada ([Rol.NADA]).
      *
      * Se a petición non pode completarse por outros motivos, inténtase recuperar
@@ -185,7 +185,7 @@ object SesionActual {
                 correo = datos.correo
                 rol = datos.rol
 
-            } else if ( datos.codigo in setOf( 401, 403 ) ) {
+            } else if ( datos.codigo in setOf( 401, 403, 404 ) ) {
 
                 borrarOpcion( Opcion.SesionUsuario )
                 borrarSesionsLocais()
